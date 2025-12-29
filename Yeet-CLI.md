@@ -10,6 +10,8 @@ This is the client-side command reference. Most commands are forwarded to catch.
 
 ## Commands
 
+Note: Binary payloads uploaded by `run`, `stage`, and `cron` are zstd-compressed; catch auto-decompresses on receipt.
+
 ### `yeet init [REMOTE]`
 
 Install or update catch on a remote host via SSH.
