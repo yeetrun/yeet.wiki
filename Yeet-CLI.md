@@ -117,6 +117,10 @@ yeet status <svc> --format=json
 
 Manage service lifecycle.
 
+### `yeet enable|disable <svc>`
+
+Enable or disable autostart for a service (systemd-backed services only).
+
 ### `yeet remove <svc>`
 
 Remove a service.
@@ -141,6 +145,18 @@ Open the current config for editing in `$EDITOR` (defaults to vim).
 ### `yeet ip <svc>`
 
 Show the service IP (only meaningful when `--net=svc` was used).
+
+### `yeet mount <svc> <source> [target] [flags]`
+
+Mount a network filesystem for a service.
+
+```bash
+yeet mount <svc> host:/export /mnt/data --type=nfs --opts=defaults
+```
+
+### `yeet umount <svc> <target>`
+
+Unmount a service mount.
 
 ### `yeet ts <svc> -- <tailscale args...>`
 
