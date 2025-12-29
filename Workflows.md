@@ -15,6 +15,15 @@ yeet run <svc> ./bin/<svc>
 yeet run <svc> ./compose.yml --net=svc,ts --ts-tags=tag:app
 ```
 
+## Deploy a docker image
+
+Images must exist locally before yeet can push them:
+
+```bash
+docker pull ghcr.io/org/app:latest
+yeet run <svc> ghcr.io/org/app:latest
+```
+
 Update later:
 
 ```bash

@@ -47,6 +47,13 @@ Docker Compose:
 yeet run <svc> ./compose.yml --net=svc,ts --ts-tags=tag:app
 ```
 
+Docker image (must exist locally):
+
+```bash
+docker pull ghcr.io/org/app:latest
+yeet run <svc> ghcr.io/org/app:latest
+```
+
 ## 5) Observe and iterate
 
 ```bash

@@ -15,6 +15,12 @@ Service selection:
 - Most commands target a service. If you pass a service name, yeet routes the command to that service.
 - `--service=<svc>` overrides the service for any command.
 - If no service is provided, commands run against the system service (`sys`).
+- Some commands are host-level and ignore service selection (e.g., `mount`, `umount`, `list-hosts`, `prefs`, `docker-host`).
+
+Service name placement:
+
+- The service name should come after known flags/args.
+- Unknown flags before the service name can confuse detection. Use `--` to stop flag parsing.
 
 Examples:
 
@@ -22,6 +28,7 @@ Examples:
 yeet status                  # system-wide view
 yeet status <svc>             # single service
 yeet --service=<svc> logs -f  # service override
+yeet run <svc> ./bin/<svc> -- --app-flag value
 ```
 
 ## Global flags
@@ -34,7 +41,7 @@ yeet --service=<svc> logs -f  # service override
 
 ## Passing args to services
 
-For commands that accept arbitrary arguments (run, stage, cron), use `--` to separate service args from yeet flags:
+For commands that accept arbitrary arguments (run, stage, cron), use `--` to separate service args from yeet flags and avoid mis-detection:
 
 ```bash
 yeet run <svc> ./bin/<svc> -- --flag value

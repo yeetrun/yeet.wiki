@@ -27,13 +27,20 @@ Install or update a service based on the payload:
 - Binary or script -> systemd service
 - Docker Compose file -> docker compose service
 - TypeScript or Python file -> systemd service using a container runtime
-- Docker image name -> pushed to the internal registry, then installed
+- Docker image name -> pushed to the internal registry, then installed (image must exist locally)
 
 Examples:
 
 ```bash
 yeet run <svc> ./bin/<svc>
 yeet run <svc> ./compose.yml --net=svc,ts --ts-tags=tag:app
+yeet run <svc> ghcr.io/org/app:latest
+```
+
+If you use a docker image, make sure it exists locally first:
+
+```bash
+docker pull ghcr.io/org/app:latest
 yeet run <svc> ghcr.io/org/app:latest
 ```
 
@@ -146,17 +153,22 @@ Open the current config for editing in `$EDITOR` (defaults to vim).
 
 Show the service IP (only meaningful when `--net=svc` was used).
 
-### `yeet mount <svc> <source> [target] [flags]`
+### `yeet mount <source> [name] [flags]`
 
-Mount a network filesystem for a service.
+Mount a network filesystem on the host (global, not per-service). If no args are given, it lists mounts.
 
 ```bash
-yeet mount <svc> host:/export /mnt/data --type=nfs --opts=defaults
+yeet mount host:/export data-share --type=nfs --opts=defaults
+yeet mount             # list mounts
 ```
 
-### `yeet umount <svc> <target>`
+### `yeet umount <name>`
 
-Unmount a service mount.
+Unmount a mount by name.
+
+```bash
+yeet umount data-share
+```
 
 ### `yeet ts <svc> -- <tailscale args...>`
 

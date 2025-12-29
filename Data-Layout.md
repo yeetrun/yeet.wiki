@@ -27,3 +27,4 @@ Notes:
 
 - Env files are versioned under `env/` and surfaced via `yeet env` or `yeet edit --env`.
 - Compose network files and tailscale artifacts live under `bin/` and `run/`.
+- `mounts/` is host-global and used by `yeet mount` / `yeet umount`.
