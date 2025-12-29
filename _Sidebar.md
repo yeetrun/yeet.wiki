@@ -1,6 +1,7 @@
 * [[Home]]
 * [[Quick-Start]]
 * [[Installation]]
+* [[Architecture]]
 * [[CLI-Overview]]
 * [[Yeet-CLI]]
 * [[Catch-CLI]]

@@ -1,0 +1,51 @@
+# Service Types
+
+Yeet detects payload type and installs the service accordingly.
+
+## Binary
+
+- ELF or Mach-O binary.
+- Installed as a systemd service on the host.
+- Use `yeet run <svc> ./bin/<svc>`.
+
+## Script
+
+- Shebang file (e.g., `#!/usr/bin/env bash`).
+- Treated like a binary; installed as a systemd service.
+
+## Docker Compose
+
+- Any YAML with a top-level `services:` key.
+- Installed as a docker compose service.
+
+```bash
+yeet run <svc> ./compose.yml
+```
+
+## Docker image
+
+- If the payload matches a local docker image name, yeet pushes it to the internal registry and installs it.
+- Use `yeet push` or `yeet run` directly.
+
+## TypeScript
+
+- `.ts` files are run via a Deno container.
+- Installed as a systemd service (yes, via docker).
+
+## Python
+
+- `.py` files are run via a `uv` container image.
+- Installed as a systemd service (via docker).
+
+## Zstd
+
+- Zstd-compressed binaries are detected and unpacked.
+
+## Cron
+
+- `yeet cron` installs a cron-style job as a timer on the host.
+
+## Notes
+
+- File type is detected by extension or content.
+- Architecture must match the target host; mismatches fail early.

@@ -1,0 +1,40 @@
+# Architecture
+
+yeet is the client. catch is the server. Both live in this repo, and catch runs on your homelab hosts.
+
+## Components
+
+- **yeet**: CLI that packages payloads and issues RPC calls.
+- **catch**: daemon that installs, runs, and monitors services.
+- **catchrpc**: JSON-RPC + WebSocket layer for exec/events.
+- **internal registry**: Docker registry served by catch for image pushes.
+
+## How a deploy works
+
+1) yeet detects the payload type.
+2) yeet streams the payload over RPC.
+3) catch writes artifacts under the service directory.
+4) catch installs or updates the service (systemd or docker compose).
+5) catch publishes events for status/config changes.
+
+## Generations and staging
+
+- Each service has versions (generations).
+- `stage` uploads artifacts without applying them.
+- `stage commit` installs the staged generation.
+- `rollback` moves back one generation (if available).
+
+## Networking
+
+Services can run in `host`, `ts`, `svc`, or `lan` network modes. See [[Networking]] for details.
+
+## Authorization
+
+RPC access is gated by Tailscale identity:
+
+- Tagged nodes must share tags to connect.
+- Untagged nodes must match the owner of the catch node (unless the catch node is tagged).
+
+## Registry
+
+The internal registry listens under `/v2/` and is used for `yeet push` and docker-based installs.

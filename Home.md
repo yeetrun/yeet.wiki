@@ -6,6 +6,7 @@ This wiki is the user manual for yeet and catch. It is written for how this home
 
 - [[Quick-Start]]
 - [[Installation]]
+- [[Architecture]]
 - [[CLI-Overview]]
 - [[Yeet-CLI]]
 - [[Catch-CLI]]

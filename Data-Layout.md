@@ -1,0 +1,29 @@
+# Data Layout
+
+Catch stores state on the host under a single data directory (`--data-dir`). The default is `./data`.
+
+## Top-level
+
+```
+<data-dir>/
+  db.json
+  services/
+  mounts/
+  registry/
+  tsnet/
+```
+
+## Per-service layout
+
+```
+<data-dir>/services/<svc>/
+  bin/   # binaries, compose files, units
+  run/   # runtime files
+  data/  # persistent app data
+  env/   # env files
+```
+
+Notes:
+
+- Env files are versioned under `env/` and surfaced via `yeet env` or `yeet edit --env`.
+- Compose network files and tailscale artifacts live under `bin/` and `run/`.
