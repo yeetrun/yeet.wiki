@@ -2,11 +2,31 @@
 
 These are the core workflows used day-to-day. All examples use placeholders.
 
-## Deploy a binary
+## Deploy a docker image
+
+Pull a public image on the catch host:
 
 ```bash
-GOOS=linux GOARCH=amd64 go build -o ./bin/<svc> ./cmd/<svc>
-yeet run <svc> ./bin/<svc>
+yeet run <svc> nginx:latest
+```
+
+Push a local image instead (for custom builds):
+
+```bash
+yeet push <svc> <local-image>:<tag> --run
+```
+
+Build from a Dockerfile and run:
+
+```bash
+yeet run <svc> ./Dockerfile
+```
+
+Update later (compose services):
+
+```bash
+yeet docker pull <svc>
+yeet docker update <svc>
 ```
 
 ## Deploy a compose stack
@@ -15,20 +35,11 @@ yeet run <svc> ./bin/<svc>
 yeet run <svc> ./compose.yml --net=svc,ts --ts-tags=tag:app
 ```
 
-## Deploy a docker image
-
-Images must exist locally before yeet can push them:
+## Deploy a binary
 
 ```bash
-docker pull ghcr.io/org/app:latest
-yeet run <svc> ghcr.io/org/app:latest
-```
-
-Update later:
-
-```bash
-yeet docker pull <svc>
-yeet docker update <svc>
+GOOS=linux GOARCH=amd64 go build -o ./bin/<svc> ./cmd/<svc>
+yeet run <svc> ./bin/<svc>
 ```
 
 ## Update a service

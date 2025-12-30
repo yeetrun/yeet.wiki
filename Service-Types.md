@@ -24,8 +24,9 @@ yeet run <svc> ./compose.yml
 
 ## Docker image
 
-- If the payload matches a local docker image name, yeet pushes it to the internal registry and installs it.
-- Use `yeet push` or `yeet run` directly.
+- If the payload looks like an OCI image ref (e.g. `nginx:latest`, `ghcr.io/org/app:1.2.3`), yeet generates a compose file and catch pulls the image on the host.
+- For local images, use `yeet push <svc> <image>:<tag> --run`.
+- For Dockerfiles, use `yeet run <svc> ./Dockerfile` (builds for the host arch and pushes).
 
 ## TypeScript
 

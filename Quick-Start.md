@@ -35,10 +35,22 @@ yeet status
 
 ## 4) Deploy something
 
-Binary:
+Docker image (pulled on the host):
 
 ```bash
-yeet run <svc> ./bin/<svc>
+yeet run <svc> nginx:latest
+```
+
+Dockerfile (built locally for the host’s arch, then pushed):
+
+```bash
+yeet run <svc> ./Dockerfile
+```
+
+Local image (push it, then run it):
+
+```bash
+yeet push <svc> <local-image>:<tag> --run
 ```
 
 Docker Compose:
@@ -47,11 +59,10 @@ Docker Compose:
 yeet run <svc> ./compose.yml --net=svc,ts --ts-tags=tag:app
 ```
 
-Docker image (must exist locally):
+Binary:
 
 ```bash
-docker pull ghcr.io/org/app:latest
-yeet run <svc> ghcr.io/org/app:latest
+yeet run <svc> ./bin/<svc>
 ```
 
 ## 5) Observe and iterate
