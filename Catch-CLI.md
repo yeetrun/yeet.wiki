@@ -33,7 +33,7 @@ You usually do not call these directly, but the server exposes:
 - `/rpc` JSON-RPC (e.g. `catch.Info`)
 - `/rpc/exec` streaming exec endpoint
 - `/rpc/events` streaming events endpoint
-- `/v2/` internal registry endpoint
+- `/v2/` internal registry endpoint (HTTPS on port 443; loopback listener for host docker pulls)
 
 ## Service commands (RPC)
 

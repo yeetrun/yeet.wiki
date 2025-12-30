@@ -37,4 +37,7 @@ RPC access is gated by Tailscale identity:
 
 ## Registry
 
-The internal registry listens under `/v2/` and is used for `yeet push` and docker-based installs.
+The internal registry is served in two places:
+
+- HTTPS `/v2/` on port 443 (for client pushes).
+- Loopback `/v2/` on a local port (for docker pulls on the host).

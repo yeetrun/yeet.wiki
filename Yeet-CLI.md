@@ -29,7 +29,8 @@ Install or update a service based on the payload:
 - Binary or script -> systemd service
 - Docker Compose file -> docker compose service
 - TypeScript or Python file -> systemd service using a container runtime
-- Docker image name -> pushed to the internal registry, then installed (image must exist locally)
+- Docker image ref (`nginx:latest`, `ghcr.io/org/app:latest`) -> pulled on the catch host and installed
+- `Dockerfile` -> built locally for the remote platform, pushed to the internal registry, then installed
 
 Examples:
 
@@ -37,13 +38,13 @@ Examples:
 yeet run <svc> ./bin/<svc>
 yeet run <svc> ./compose.yml --net=svc,ts --ts-tags=tag:app
 yeet run <svc> ghcr.io/org/app:latest
+yeet run <svc> ./Dockerfile
 ```
 
-If you use a docker image, make sure it exists locally first:
+If you want to run a local image instead of pulling from a registry, use `yeet push --run`:
 
 ```bash
-docker pull ghcr.io/org/app:latest
-yeet run <svc> ghcr.io/org/app:latest
+yeet push <svc> <local-image>:<tag> --run
 ```
 
 Run flags:
