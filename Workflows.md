@@ -8,11 +8,11 @@ These are the core workflows used day-to-day. All examples use placeholders.
 yeet run <svc> ./compose.yml --net=svc,ts --ts-tags=tag:app
 ```
 
-Update later (compose services):
+Update later (compose services; `update` pulls images and recreates containers):
 
 ```bash
-yeet docker pull <svc>
-yeet docker update <svc>
+yeet docker pull <svc>     # prefetch images without restarting
+yeet docker update <svc>   # pull + recreate containers (restart)
 ```
 
 ## Build from a Dockerfile and run
