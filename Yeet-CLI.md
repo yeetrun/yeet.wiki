@@ -35,10 +35,10 @@ Install or update a service based on the payload:
 Examples:
 
 ```bash
-yeet run <svc> ./bin/<svc>
 yeet run <svc> ./compose.yml --net=svc,ts --ts-tags=tag:app
-yeet run <svc> ghcr.io/org/app:latest
 yeet run <svc> ./Dockerfile
+yeet run <svc> ./bin/<svc> -- --app-flag value
+yeet run <svc> ghcr.io/org/app:latest
 ```
 
 If you want to run a local image instead of pulling from a registry, use `yeet push --run`:

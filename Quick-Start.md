@@ -35,10 +35,10 @@ yeet status
 
 ## 4) Deploy something
 
-Docker image (pulled on the host):
+Docker Compose (most common):
 
 ```bash
-yeet run <svc> nginx:latest
+yeet run <svc> ./compose.yml --net=svc,ts --ts-tags=tag:app
 ```
 
 Dockerfile (built locally for the host’s arch, then pushed):
@@ -47,22 +47,22 @@ Dockerfile (built locally for the host’s arch, then pushed):
 yeet run <svc> ./Dockerfile
 ```
 
-Local image (push it, then run it):
-
-```bash
-yeet push <svc> <local-image>:<tag> --run
-```
-
-Docker Compose:
-
-```bash
-yeet run <svc> ./compose.yml --net=svc,ts --ts-tags=tag:app
-```
-
 Binary:
 
 ```bash
 yeet run <svc> ./bin/<svc>
+```
+
+Docker image (pulled on the host):
+
+```bash
+yeet run <svc> nginx:latest
+```
+
+Local image (push it, then run it):
+
+```bash
+yeet push <svc> <local-image>:<tag> --run
 ```
 
 ## 5) Observe and iterate
