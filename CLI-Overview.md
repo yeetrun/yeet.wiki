@@ -10,6 +10,16 @@ Common patterns:
 yeet <command> <svc> [flags] [-- <args...>]
 ```
 
+## Help
+
+Use `--help` for standard help and `--help-llm` for structured help:
+
+```bash
+yeet --help
+yeet run --help
+yeet run --help-llm
+```
+
 Service selection:
 
 - Most commands target a service. If you pass a service name, yeet routes the command to that service.
