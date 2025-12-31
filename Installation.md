@@ -33,6 +33,25 @@ Notes:
 - If you pass a non-root user, yeet will run the install with sudo on the remote.
 - The catch service runs as root.
 
+## Docker requirements (internal registry)
+
+Yeet’s internal registry expects Docker to use the containerd snapshotter so pushed images show up locally (no pull needed).
+Ensure the host has this in `/etc/docker/daemon.json`:
+
+```json
+{
+  "features": {
+    "containerd-snapshotter": true
+  }
+}
+```
+
+Then restart Docker:
+
+```bash
+systemctl restart docker
+```
+
 ## Manual catch install
 
 If you want to install without yeet:

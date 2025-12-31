@@ -36,6 +36,7 @@ Examples:
 
 ```bash
 yeet run <svc> ./compose.yml --net=svc,ts --ts-tags=tag:app
+yeet run --pull <svc> ./compose.yml
 yeet run <svc> ./Dockerfile
 yeet run <svc> ./bin/<svc> -- --app-flag value
 yeet run <svc> ghcr.io/org/app:latest
@@ -49,6 +50,7 @@ yeet push <svc> <local-image>:<tag> --run
 
 Run flags:
 
+- `--pull`: for docker compose/image payloads, pull latest images on deploy. Without this, `run` reuses existing images.
 - `--net=<list>`: network modes (`ts`, `svc`, `lan`). Comma-separated.
 - `--ts-ver=<ver>`: tailscale version for service netns.
 - `--ts-exit=<node>`: tailscale exit node.
@@ -58,6 +60,8 @@ Run flags:
 - `--macvlan-vlan=<vlan>`: VLAN id for `lan`.
 - `--macvlan-mac=<mac>`: MAC address for `lan`.
 - `--restart=<bool>`: currently unused.
+
+For compose services, `yeet docker update <svc>` also pulls and recreates containers.
 
 ### `yeet stage <svc> [args...]`
 

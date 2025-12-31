@@ -18,4 +18,4 @@ Yes. Provide a compose file to `yeet run`.
 
 ## How do I update a service?
 
-Re-run `yeet run` with the updated payload, or use `yeet docker update` (pulls images and recreates containers) for compose services.
+Re-run `yeet run` with the updated payload. For compose services, `yeet run` does not pull images by default; use `yeet run --pull <svc> ./compose.yml` or `yeet docker update` (pulls images and recreates containers) when you want fresh images.

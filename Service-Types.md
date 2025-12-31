@@ -17,6 +17,7 @@ Yeet detects payload type and installs the service accordingly.
 
 - Any YAML with a top-level `services:` key.
 - Installed as a docker compose service.
+- Use `--pull` on `yeet run` when you want to refresh images; otherwise `run` reuses existing images.
 
 ```bash
 yeet run <svc> ./compose.yml

@@ -72,4 +72,4 @@ yeet logs -f <svc>
 yeet restart <svc>
 ```
 
-If you change the binary or compose file, re-run the same `yeet run` command to roll a new generation.
+If you change the binary or compose file, re-run the same `yeet run` command to roll a new generation. For compose images, add `--pull` (or use `yeet docker update`) when you want to refresh images.

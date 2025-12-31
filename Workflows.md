@@ -11,6 +11,8 @@ yeet run <svc> ./compose.yml --net=svc,ts --ts-tags=tag:app
 Update later (compose services; `update` pulls images and recreates containers):
 
 ```bash
+yeet run <svc> ./compose.yml          # redeploy config, reuse existing images
+yeet run --pull <svc> ./compose.yml   # pull latest + redeploy
 yeet docker pull <svc>     # prefetch images without restarting
 yeet docker update <svc>   # pull + recreate containers (restart)
 ```
@@ -44,7 +46,7 @@ yeet push <svc> <local-image>:<tag> --run
 
 ## Update a service
 
-For binaries or compose files, just re-run `yeet run` with the new payload.
+For binaries or compose files, just re-run `yeet run` with the new payload. For compose images, add `--pull` (or use `yeet docker update`) when you want to refresh images.
 
 ```bash
 yeet run <svc> ./bin/<svc>
