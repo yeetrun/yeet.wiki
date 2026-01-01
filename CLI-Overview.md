@@ -25,7 +25,7 @@ Service selection:
 - Most commands target a service. If you pass a service name, yeet routes the command to that service.
 - `--service=<svc>` overrides the service for any command.
 - If no service is provided, commands run against the system service (`sys`).
-- Some commands are host-level and ignore service selection (e.g., `mount`, `umount`, `list-hosts`, `prefs`, `docker-host`).
+- Some commands are host-level and ignore service selection (e.g., `mount`, `umount`, `list-hosts`, `prefs`).
 
 Service name placement:
 

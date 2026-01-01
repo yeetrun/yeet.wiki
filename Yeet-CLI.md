@@ -197,10 +197,6 @@ Docker compose maintenance for services that were installed from compose files.
 - `pull` prefetches images without restarting.
 - `update` pulls images and recreates containers (restart).
 
-### `yeet docker-host`
-
-Prints the Tailscale DNS name for the current host (used for docker registry pushes).
-
 ### `yeet docker push <svc> <image> [--run] [--all-local]`
 
 Push a local image into the internal registry.
