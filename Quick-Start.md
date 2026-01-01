@@ -62,7 +62,7 @@ yeet run <svc> nginx:latest
 Local image (push it, then run it):
 
 ```bash
-yeet push <svc> <local-image>:<tag> --run
+yeet docker push <svc> <local-image>:<tag> --run
 ```
 
 ## 5) Observe and iterate

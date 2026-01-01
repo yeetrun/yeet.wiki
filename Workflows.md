@@ -41,7 +41,7 @@ yeet run <svc> nginx:latest
 Push a local image instead (for custom builds):
 
 ```bash
-yeet push <svc> <local-image>:<tag> --run
+yeet docker push <svc> <local-image>:<tag> --run
 ```
 
 ## Update a service

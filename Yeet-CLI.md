@@ -42,10 +42,10 @@ yeet run <svc> ./bin/<svc> -- --app-flag value
 yeet run <svc> ghcr.io/org/app:latest
 ```
 
-If you want to run a local image instead of pulling from a registry, use `yeet push --run`:
+If you want to run a local image instead of pulling from a registry, use `yeet docker push --run`:
 
 ```bash
-yeet push <svc> <local-image>:<tag> --run
+yeet docker push <svc> <local-image>:<tag> --run
 ```
 
 Run flags:
@@ -201,7 +201,7 @@ Docker compose maintenance for services that were installed from compose files.
 
 Prints the Tailscale DNS name for the current host (used for docker registry pushes).
 
-### `yeet push <svc> <image> [--run] [--all-local]`
+### `yeet docker push <svc> <image> [--run] [--all-local]`
 
 Push a local image into the internal registry.
 
