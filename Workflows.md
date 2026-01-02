@@ -67,6 +67,7 @@ yeet edit <svc>          # compose or systemd units
 yeet env edit <svc>       # env file
 yeet env copy|cp <svc> ./app.env
 yeet env set <svc> PORT=8080 LOG_LEVEL=debug
+yeet env set <svc> LOG_LEVEL=     # unset
 ```
 
 ## Copy files into a service

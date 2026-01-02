@@ -149,7 +149,7 @@ Upload a local env file.
 
 ### `yeet env set <svc> KEY=VALUE [KEY=VALUE...]`
 
-Set one or more env keys (creates the env file if missing).
+Set one or more env keys (creates the env file if missing). Use `KEY=` (or `KEY=""`) to unset a key.
 
 ### `yeet edit <svc> [--config] [--ts] [--restart]`
 
