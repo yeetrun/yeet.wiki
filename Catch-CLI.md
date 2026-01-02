@@ -24,7 +24,6 @@ catch [flags] [install|version|is-catch]
 
 ## Environment
 
-- `YEET_CONTROL_URL`: overrides the Tailscale control URL.
 
 ## RPC surface
 

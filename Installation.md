@@ -74,7 +74,6 @@ See [[Catch-CLI]] for detailed flags. Common settings:
 
 - `--data-dir` to control where state is stored on the host.
 - `--tsnet-host` and `--rpc-port` for RPC connectivity.
-- `YEET_CONTROL_URL` to set the Tailscale control URL.
 
 ## Client defaults
 

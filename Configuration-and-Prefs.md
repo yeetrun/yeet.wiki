@@ -35,7 +35,6 @@ Client:
 
 Server:
 
-- `YEET_CONTROL_URL`: Tailscale control URL for tsnet.
 
 ## Editor
 
