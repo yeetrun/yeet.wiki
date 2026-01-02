@@ -25,6 +25,6 @@ Catch stores state on the host under a single data directory (`--data-dir`). The
 
 Notes:
 
-- Env files are versioned under `env/` and surfaced via `yeet env` or `yeet edit --env`.
+- Env files are versioned under `env/` and surfaced via `yeet env show` or `yeet env edit`.
 - Compose network files and tailscale artifacts live under `bin/` and `run/`.
 - `mounts/` is host-global and used by `yeet mount` / `yeet umount`.

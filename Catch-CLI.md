@@ -40,7 +40,7 @@ You usually do not call these directly, but the server exposes:
 These are the command names yeet forwards over RPC:
 
 - `run`, `start`, `stop`, `restart`, `status`, `logs`, `remove`, `rollback`
-- `env`, `edit`, `stage`, `ip`, `ts`, `mount`, `umount`, `events`, `version`
+- `env show`, `env edit`, `env copy`, `env set`, `edit`, `stage`, `ip`, `ts`, `mount`, `umount`, `events`, `version`
 - `copy`, `cron`, `docker pull`, `docker update`, `enable`, `disable`
 
 See [[Yeet-CLI]] and [[Workflows]] for usage.

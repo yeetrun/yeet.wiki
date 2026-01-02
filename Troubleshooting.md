@@ -27,7 +27,7 @@
 
 ## `copy` destination errors
 
-- Dest must be `env` or `data/<path>`.
+- Dest must be a relative path under the service data dir (defaults to `data/<basename>`).
 - Absolute paths are rejected.
 
 ## Status output

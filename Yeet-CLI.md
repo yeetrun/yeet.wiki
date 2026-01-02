@@ -73,34 +73,26 @@ Examples:
 yeet stage <svc> ./bin/<svc>
 yeet stage <svc> --net=ts --ts-tags=tag:app
 yeet stage <svc> show
-yeet stage <svc> show --env
 yeet stage <svc> commit
 ```
 
 Notes:
 
-- `stage show` prints the staged config or env.
+- `stage show` prints the staged config.
 - `stage clear` is not implemented.
 - `stage commit` applies the staged version.
 
-Stage flags match `run` flags (see above), plus:
+Stage flags match `run` flags (see above).
 
-- `--env`: show staged env when used with `stage show`.
+### `yeet copy <svc> <file> [dest]`
 
-### `yeet copy <svc> <file> <dest>`
-
-Copy a local file to a service.
-
-Destinations:
-
-- `env` writes the service env file.
-- `data/<path>` writes under the service data dir.
+Copy a local file into the service data dir (defaults to `data/<basename>`).
 
 Examples:
 
 ```bash
-yeet copy <svc> ./app.env env
-yeet copy <svc> ./config.yml data/config.yml
+yeet copy <svc> ./app.env
+yeet copy <svc> ./config.yml config/config.yml
 ```
 
 ### `yeet cron <svc> <file> "<expr>" [-- <args...>]`
@@ -143,15 +135,26 @@ Remove a service.
 
 Roll back to the previous generation if available.
 
-### `yeet env <svc>`
+### `yeet env show <svc> [--staged]`
 
-Print the current env file for a service.
+Print the current env file for a service. Use `--staged` to inspect the staged env file.
 
-### `yeet edit <svc> [--env] [--config] [--ts] [--restart]`
+### `yeet env edit <svc>`
+
+Edit the env file for a service.
+
+### `yeet env copy <svc> <file>`
+
+Upload a local env file.
+
+### `yeet env set <svc> KEY=VALUE [KEY=VALUE...]`
+
+Set one or more env keys (creates the env file if missing).
+
+### `yeet edit <svc> [--config] [--ts] [--restart]`
 
 Open the current config for editing in `$EDITOR` (defaults to vim).
 
-- `--env` edits the env file.
 - `--config` edits the service JSON (limited; not implemented for docker/systemd content).
 - `--ts` is reserved.
 - `--restart` is currently unused.

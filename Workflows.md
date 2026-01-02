@@ -64,14 +64,16 @@ yeet stage <svc> commit
 
 ```bash
 yeet edit <svc>          # compose or systemd units
-yeet edit <svc> --env     # env file
+yeet env edit <svc>       # env file
+yeet env copy <svc> ./app.env
+yeet env set <svc> PORT=8080 LOG_LEVEL=debug
 ```
 
 ## Copy files into a service
 
 ```bash
-yeet copy <svc> ./app.env env
-yeet copy <svc> ./config.yml data/config/config.yml
+yeet copy <svc> ./app.env
+yeet copy <svc> ./config.yml config/config.yml
 ```
 
 ## Run a cron job
