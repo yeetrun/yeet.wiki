@@ -7,6 +7,9 @@ This is the client-side command reference. Most commands are forwarded to catch.
 - `--host=<host>`: target host (overrides prefs).
 - `--rpc-port=<port>`: target RPC port (overrides prefs).
 - `--service=<svc>`: force the service name.
+- `--tty`: force TTY mode for remote commands.
+- `--no-tty`: disable TTY mode for remote commands.
+- `--progress=<mode>`: progress output mode (`auto`, `tty`, `plain`, `quiet`).
 
 ## Commands
 
@@ -43,6 +46,7 @@ yeet run <svc> ghcr.io/org/app:latest
 ```
 
 When stdout is a terminal, `run` uses the full TTY progress UI (spinners, live updates). Pipe output for plain text.
+Use `--progress=plain` (or `--progress=quiet`) for POSIX-friendly scripted output.
 
 If you want to run a local image instead of pulling from a registry, use `yeet docker push --run`:
 
@@ -106,6 +110,7 @@ yeet cron <svc> ./job.sh "0 9 * * *" -- --job-arg foo
 ```
 
 When stdout is a terminal, `cron` uses the full TTY progress UI (spinners, live updates).
+Use `--progress=plain` (or `--progress=quiet`) for POSIX-friendly scripted output.
 
 ### `yeet logs <svc> [-f] [-n <lines>]`
 
