@@ -2,6 +2,23 @@
 
 This page is for local dev on the yeet repo.
 
+## Toolchain (recommended: mise)
+
+If you already have Go in your `PATH`, you can skip mise and use the Go commands below. Otherwise:
+
+```bash
+curl https://mise.run | sh
+echo 'eval "$(mise activate zsh)"' >> ~/.zshrc
+```
+
+Swap `zsh` for your shell (bash/fish/etc.) if needed.
+
+From the repo root, install tools (Go 1.25.5):
+
+```bash
+mise install
+```
+
 ## Build
 
 ```bash

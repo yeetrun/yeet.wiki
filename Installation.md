@@ -6,6 +6,23 @@ This is a personal homelab setup. The install flow assumes:
 - SSH access to the host.
 - Go toolchain on your workstation.
 
+## Toolchain (recommended: mise)
+
+If you already have Go in your `PATH`, you can skip mise and use the Go commands below. Otherwise:
+
+```bash
+curl https://mise.run | sh
+echo 'eval "$(mise activate zsh)"' >> ~/.zshrc
+```
+
+Swap `zsh` for your shell (bash/fish/etc.) if needed.
+
+From the repo root, install tools (Go 1.25.5):
+
+```bash
+mise install
+```
+
 ## Install yeet
 
 From the repo root:
@@ -26,6 +43,12 @@ go install ./cmd/yeet
 
 ```bash
 yeet init root@<host>
+```
+
+Or use the mise task:
+
+```bash
+mise run init-host -- root@<host>
 ```
 
 Notes:

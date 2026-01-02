@@ -2,6 +2,23 @@
 
 This is the fastest path to a working install. It assumes you have a Linux host with Tailscale connected and systemd available.
 
+## 0) Install the toolchain (recommended: mise)
+
+If you already have Go in your `PATH`, skip this step. Otherwise:
+
+```bash
+curl https://mise.run | sh
+echo 'eval "$(mise activate zsh)"' >> ~/.zshrc
+```
+
+Swap `zsh` for your shell (bash/fish/etc.) if needed.
+
+From the repo root, install tools (Go 1.25.5):
+
+```bash
+mise install
+```
+
 ## 1) Install yeet locally
 
 From the repo root:
@@ -22,6 +39,12 @@ Use SSH to install the catch service on a remote host:
 
 ```bash
 yeet init root@<host>
+```
+
+Or use the mise task:
+
+```bash
+mise run init-host -- root@<host>
 ```
 
 If you use a non-root user, yeet will invoke sudo on the remote.
