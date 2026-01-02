@@ -143,7 +143,7 @@ Print the current env file for a service. Use `--staged` to inspect the staged e
 
 Edit the env file for a service.
 
-### `yeet env copy <svc> <file>`
+### `yeet env copy|cp <svc> <file>`
 
 Upload a local env file.
 

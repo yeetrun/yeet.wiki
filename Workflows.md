@@ -65,7 +65,7 @@ yeet stage <svc> commit
 ```bash
 yeet edit <svc>          # compose or systemd units
 yeet env edit <svc>       # env file
-yeet env copy <svc> ./app.env
+yeet env copy|cp <svc> ./app.env
 yeet env set <svc> PORT=8080 LOG_LEVEL=debug
 ```
 
