@@ -25,6 +25,9 @@ yeet init root@<host>
 
 If omitted, `init` uses the current `CATCH_HOST` value.
 
+When stdout is a terminal, `init` uses the full TTY progress UI (spinners, live updates). Pipe output for plain text.
+Use `--progress=plain` (or `--progress=quiet`) for POSIX-friendly scripted output.
+
 ### `yeet run <svc> <file-or-image> [-- <args...>]`
 
 Install or update a service based on the payload:
