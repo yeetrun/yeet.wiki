@@ -42,6 +42,8 @@ yeet run <svc> ./bin/<svc> -- --app-flag value
 yeet run <svc> ghcr.io/org/app:latest
 ```
 
+When stdout is a terminal, `run` uses the full TTY progress UI (spinners, live updates). Pipe output for plain text.
+
 If you want to run a local image instead of pulling from a registry, use `yeet docker push --run`:
 
 ```bash
@@ -102,6 +104,8 @@ Install a cron job from a file. The cron expression must have 5 fields.
 ```bash
 yeet cron <svc> ./job.sh "0 9 * * *" -- --job-arg foo
 ```
+
+When stdout is a terminal, `cron` uses the full TTY progress UI (spinners, live updates).
 
 ### `yeet logs <svc> [-f] [-n <lines>]`
 
