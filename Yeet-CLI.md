@@ -177,7 +177,7 @@ Enable or disable autostart for a service (systemd-backed services only).
 
 ### `yeet remove <svc>`
 
-Remove a service.
+Remove a service. `yeet` attempts to stop the service and clean up files, but will still remove the service from the database even if cleanup fails. Any stop/cleanup failures are printed as warnings.
 
 ### `yeet rollback <svc>`
 
