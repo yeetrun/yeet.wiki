@@ -17,6 +17,7 @@ From the repo root, install tools (Go 1.25.5):
 
 ```bash
 mise install
+mise run install-githooks
 ```
 
 ## Build
