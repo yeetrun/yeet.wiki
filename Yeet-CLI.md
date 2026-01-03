@@ -14,7 +14,6 @@ After `yeet init`, catch will advertise a tsnet hostname (default `catch` or `--
 ## Global flags
 
 - `--host=<host>`: target host (overrides prefs).
-- `--rpc-port=<port>`: target RPC port (overrides prefs).
 - `--service=<svc>`: force the service name.
 - `--tty`: force TTY mode for remote commands.
 - `--no-tty`: disable TTY mode for remote commands.

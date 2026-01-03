@@ -101,12 +101,12 @@ ssh root@<host> ./catch install
 See [[Catch-CLI]] for detailed flags. Common settings:
 
 - `--data-dir` to control where state is stored on the host.
-- `--tsnet-host` and `--rpc-port` for RPC connectivity.
+- `--tsnet-host` for RPC connectivity.
 
 ## Client defaults
 
 `yeet` stores prefs in `~/.yeet/prefs.json`. You can override at runtime with:
 
 ```bash
-CATCH_HOST=<host> CATCH_RPC_PORT=<port> yeet status
+CATCH_HOST=<host> yeet status
 ```

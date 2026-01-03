@@ -19,7 +19,6 @@ catch [flags] [install|version|is-catch]
 - `--data-dir`: base directory for data (default `./data`).
 - `--tsnet-host`: tsnet hostname (default `catch`).
 - `--tsnet-port`: tsnet port (default `41547`).
-- `--rpc-port`: RPC port (default `41548`).
 - `--registry-internal-addr`: internal registry bind address.
 
 ## Environment

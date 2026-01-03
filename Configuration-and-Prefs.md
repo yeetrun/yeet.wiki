@@ -14,12 +14,11 @@ Schema:
 
 ```json
 {
-  "host": "<host>",
-  "rpcPort": 41548
+  "defaultHost": "<host>"
 }
 ```
 
-The `host` here is the **catch host** (Tailscale/tsnet hostname used for RPC), not the SSH machine host.
+`defaultHost` is the **catch host** (Tailscale/tsnet hostname used for RPC) that yeet uses when no host is specified via `@<host>`, `--host`, or `yeet.toml`.
 
 Commands:
 
@@ -75,7 +74,6 @@ Notes:
 Client:
 
 - `CATCH_HOST`: default target **catch host** (Tailscale/tsnet hostname).
-- `CATCH_RPC_PORT`: default RPC port.
 
 Server:
 
