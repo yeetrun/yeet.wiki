@@ -50,7 +50,7 @@ name = "api"
 host = "host-b"
 type = "run"
 payload = "./bin/api"
-args = ["--", "--flagA", "valueA"]
+args = ["--flagA", "valueA"]
 
 [[services]]
 name = "owesplit"
@@ -65,7 +65,7 @@ Notes:
 
 - `payload` is stored relative to the `yeet.toml` directory when possible.
 - `type` is `run` or `cron` and matches the CLI command to use.
-- `args` is the exact CLI args (flags + `--` + payload args) that were used with the command after removing the payload itself (for cron this is just the binary args after `--`).
+- `args` stores run flags followed by payload args, with the `--` separator removed. Yeet re-inserts `--` when needed to re-run the service (for cron this is just the binary args after `--`).
 - `schedule` is the 5-field cron expression for `type = "cron"`.
 - `hosts` is used for host-scoped commands like `yeet status` with no args.
 
