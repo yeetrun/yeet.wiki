@@ -24,11 +24,11 @@ Tailscale options:
 - `--ts-exit=<node>`: exit node.
 - `--ts-auth-key=<key>`: auth key for the service netns.
 
-Use `yeet ts` to run tailscale commands in the service netns:
+Use `yeet tailscale` (alias: `ts`) to run tailscale commands in the service netns:
 
 ```bash
-yeet ts <svc> -- serve --bg 8080
-yeet ts <svc> -- debug daemon-logs
+yeet tailscale <svc> -- serve --bg 8080
+yeet tailscale <svc> -- debug daemon-logs
 ```
 
 ## Service network (`svc`)

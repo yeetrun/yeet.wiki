@@ -228,13 +228,13 @@ Unmount a mount by name.
 yeet umount data-share
 ```
 
-### `yeet ts <svc> -- <tailscale args...>`
+### `yeet tailscale <svc> -- <tailscale args...>` (alias: `ts`)
 
 Run tailscale commands inside the service netns.
 
 ```bash
-yeet ts <svc> -- serve --bg 8080
-yeet ts <svc> -- debug daemon-logs
+yeet tailscale <svc> -- serve --bg 8080
+yeet tailscale <svc> -- debug daemon-logs
 ```
 
 ### `yeet events [<svc>] [--all]`
