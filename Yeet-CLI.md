@@ -166,6 +166,7 @@ Notes:
 - With no `<svc>`, yeet uses `yeet.toml` host list (if present) and queries each host.
 - Use `<svc>@<host>` to disambiguate services that exist on multiple hosts.
 - Table output always includes the `HOST` column, even for single-host queries.
+- For docker compose services in the no-`<svc>` view, containers are summarized into a single `CONTAINERS` column and the status shows running/stopped/partial counts.
 
 ### `yeet start|stop|restart <svc>`
 
