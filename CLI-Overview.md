@@ -37,6 +37,7 @@ Examples:
 ```bash
 yeet status                  # system-wide view
 yeet status <svc>             # single service
+yeet status <svc>@<host>       # specific host
 yeet --service=<svc> logs -f  # service override
 yeet run <svc> ./bin/<svc> -- --app-flag value
 ```
@@ -48,6 +49,13 @@ yeet run <svc> ./bin/<svc> -- --app-flag value
 - `--service=<svc>`: force a service name for the command.
 
 `yeet prefs` shows the resolved host/port. Use `yeet prefs --save` to persist.
+
+Host scoping shortcuts:
+
+- `yeet <command>@<host>` for host-only commands (e.g., `events@host`).
+- `yeet <command> <svc>@<host>` to target a service on a specific host.
+
+If a `yeet.toml` exists with a host list, `yeet status` (no args) queries each host.
 
 ## Passing args to services
 

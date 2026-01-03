@@ -11,6 +11,11 @@ This is the client-side command reference. Most commands are forwarded to catch.
 - `--no-tty`: disable TTY mode for remote commands.
 - `--progress=<mode>`: progress output mode (`auto`, `tty`, `plain`, `quiet`).
 
+Host scoping shortcuts:
+
+- `yeet <command>@<host>` for host-only commands (e.g. `events@host`).
+- `yeet <command> <svc>@<host>` to target a service on a specific host.
+
 ## Commands
 
 Note: Binary payloads uploaded by `run`, `stage`, and `cron` are zstd-compressed; catch auto-decompresses on receipt.
@@ -41,6 +46,7 @@ Install or update a service based on the payload:
 Examples:
 
 ```bash
+yeet run <svc>@<host> ./compose.yml
 yeet run <svc> ./compose.yml --net=svc,ts --ts-tags=tag:app
 yeet run --pull <svc> ./compose.yml
 yeet run <svc> ./Dockerfile
@@ -50,6 +56,14 @@ yeet run <svc> ghcr.io/org/app:latest
 
 When stdout is a terminal, `run` uses the full TTY progress UI (spinners, live updates). Pipe output for plain text.
 Use `--progress=plain` (or `--progress=quiet`) for POSIX-friendly scripted output.
+
+If a `yeet.toml` exists (or after your first `run`), you can omit the payload:
+
+```bash
+yeet run <svc>
+```
+
+Yeet will expand the stored payload + args for that service.
 
 If you want to run a local image instead of pulling from a registry, use `yeet docker push --run`:
 
@@ -112,6 +126,12 @@ Install a cron job from a file. The cron expression must have 5 fields.
 yeet cron <svc> ./job.sh "0 9 * * *" -- --job-arg foo
 ```
 
+If a `yeet.toml` exists (or after your first `cron`), you can omit the payload and cron expression:
+
+```bash
+yeet cron <svc>
+```
+
 When stdout is a terminal, `cron` uses the full TTY progress UI (spinners, live updates).
 Use `--progress=plain` (or `--progress=quiet`) for POSIX-friendly scripted output.
 
@@ -130,6 +150,11 @@ Show service status.
 yeet status
 yeet status <svc> --format=json
 ```
+
+Notes:
+
+- With no `<svc>`, yeet uses `yeet.toml` host list (if present) and queries each host.
+- Use `<svc>@<host>` to disambiguate services that exist on multiple hosts.
 
 ### `yeet start|stop|restart <svc>`
 
@@ -204,6 +229,8 @@ yeet ts <svc> -- debug daemon-logs
 ### `yeet events [<svc>] [--all]`
 
 Subscribe to events. Use `--all` for global events.
+
+`yeet events@<host>` is shorthand for subscribing to all events on that host.
 
 ### `yeet docker pull|update <svc>`
 

@@ -26,6 +26,48 @@ yeet prefs
 yeet prefs --save
 ```
 
+## Project config (`yeet.toml`)
+
+When you run yeet from a project directory it can persist service defaults in a `yeet.toml` file.
+This is a convenience layer for the CLI (payloads + flags) and is not a mirror of catch internals.
+
+Example:
+
+```toml
+version = 1
+hosts = ["yeet-hetz", "host-b"]
+
+[[services]]
+name = "uptime-kuma"
+host = "yeet-hetz"
+type = "run"
+payload = "./uptime-kuma/compose.yml"
+args = ["--net=svc,ts", "--ts-tags", "tag:app"]
+
+[[services]]
+name = "api"
+host = "host-b"
+type = "run"
+payload = "./bin/api"
+args = ["--", "--flagA", "valueA"]
+
+[[services]]
+name = "owesplit"
+host = "yeet-pve1"
+type = "cron"
+payload = "./owesplit/owesplit"
+schedule = "0 9 15 * *"
+args = ["-live"]
+```
+
+Notes:
+
+- `payload` is stored relative to the `yeet.toml` directory when possible.
+- `type` is `run` or `cron` and matches the CLI command to use.
+- `args` is the exact CLI args (flags + `--` + payload args) that were used with the command after removing the payload itself (for cron this is just the binary args after `--`).
+- `schedule` is the 5-field cron expression for `type = "cron"`.
+- `hosts` is used for host-scoped commands like `yeet status` with no args.
+
 ## Environment variables
 
 Client:

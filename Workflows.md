@@ -8,6 +8,12 @@ These are the core workflows used day-to-day. All examples use placeholders.
 yeet run <svc> ./compose.yml --net=svc,ts --ts-tags=tag:app
 ```
 
+After your first run, yeet writes a `yeet.toml` in the project directory. You can then re-run with just the service:
+
+```bash
+yeet run <svc>
+```
+
 Update later (compose services; `update` pulls images and recreates containers):
 
 ```bash
@@ -95,6 +101,13 @@ Set the host per command:
 
 ```bash
 CATCH_HOST=<host> yeet status
+```
+
+Or use `@host`:
+
+```bash
+yeet status@<host>
+yeet run <svc>@<host> ./compose.yml
 ```
 
 Or save it:
