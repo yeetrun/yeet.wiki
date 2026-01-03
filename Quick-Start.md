@@ -49,6 +49,8 @@ mise run init-host -- root@<host>
 
 If you use a non-root user, yeet will invoke sudo on the remote.
 
+Note: this `<host>` is the **machine host** you SSH into. After install, `yeet run <svc>@<host>` uses the **catch host** (Tailscale/tsnet hostname).
+
 ## 3) Sanity check
 
 ```bash

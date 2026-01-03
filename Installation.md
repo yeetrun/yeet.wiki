@@ -6,6 +6,11 @@ This is a personal homelab setup. The install flow assumes:
 - SSH access to the host.
 - Go toolchain on your workstation.
 
+Note on host terminology:
+
+- **machine host (SSH)**: the host you connect to for `yeet init root@<host>`.
+- **catch host (Tailscale/tsnet)**: the hostname that `yeet` targets for RPC (`CATCH_HOST`, `--host`, `@<host>`). After install, this is the tsnet name advertised by catch (default `catch` or `--tsnet-host`).
+
 ## Toolchain (recommended: mise)
 
 If you already have Go in your `PATH`, you can skip mise and use the Go commands below. Otherwise:

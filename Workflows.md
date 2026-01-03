@@ -97,6 +97,8 @@ yeet logs -f <svc>
 
 ## Multi-host usage
 
+Here, `<host>` refers to the **catch host** (Tailscale/tsnet hostname), not the SSH machine host.
+
 Set the host per command:
 
 ```bash

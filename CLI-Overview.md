@@ -44,13 +44,13 @@ yeet run <svc> ./bin/<svc> -- --app-flag value
 
 ## Global flags
 
-- `--host=<host>`: override the target host (also set by `CATCH_HOST`).
+- `--host=<host>`: override the target **catch host** (also set by `CATCH_HOST`).
 - `--rpc-port=<port>`: override the RPC port (also set by `CATCH_RPC_PORT`).
 - `--service=<svc>`: force a service name for the command.
 
 `yeet prefs` shows the resolved host/port. Use `yeet prefs --save` to persist.
 
-Host scoping shortcuts:
+Host scoping shortcuts (catch host):
 
 - `yeet <command>@<host>` for host-only commands (e.g., `events@host`).
 - `yeet <command> <svc>@<host>` to target a service on a specific host.

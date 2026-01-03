@@ -2,6 +2,15 @@
 
 This is the client-side command reference. Most commands are forwarded to catch.
 
+## Host terminology
+
+Yeet uses "host" in two different ways:
+
+- **catch host (Tailscale/tsnet)**: the hostname that `yeet` targets for RPC. This is what `CATCH_HOST`, `--host`, and `@<host>` refer to.
+- **machine host (SSH)**: the SSH target you use with `yeet init` (for installing catch). Example: `yeet init root@<host>`.
+
+After `yeet init`, catch will advertise a tsnet hostname (default `catch` or `--tsnet-host`). That tsnet name is the **catch host** you use for `yeet run`, `yeet status`, etc.
+
 ## Global flags
 
 - `--host=<host>`: target host (overrides prefs).
@@ -29,6 +38,8 @@ yeet init root@<host>
 ```
 
 If omitted, `init` uses the current `CATCH_HOST` value.
+
+Note: the `root@<host>` here is the **machine host** you can reach over SSH. It is not the catch/tsnet host you target for `yeet run` or `yeet status`.
 
 When stdout is a terminal, `init` uses the full TTY progress UI (spinners, live updates). Pipe output for plain text.
 Use `--progress=plain` (or `--progress=quiet`) for POSIX-friendly scripted output.

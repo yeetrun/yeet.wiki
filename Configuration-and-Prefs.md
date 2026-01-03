@@ -19,6 +19,8 @@ Schema:
 }
 ```
 
+The `host` here is the **catch host** (Tailscale/tsnet hostname used for RPC), not the SSH machine host.
+
 Commands:
 
 ```bash
@@ -72,7 +74,7 @@ Notes:
 
 Client:
 
-- `CATCH_HOST`: default target host.
+- `CATCH_HOST`: default target **catch host** (Tailscale/tsnet hostname).
 - `CATCH_RPC_PORT`: default RPC port.
 
 Server:
