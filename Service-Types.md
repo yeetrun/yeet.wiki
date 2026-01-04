@@ -18,6 +18,7 @@ Yeet detects payload type and installs the service accordingly.
 - Any YAML with a top-level `services:` key.
 - Installed as a docker compose service.
 - Use `--pull` on `yeet run` when you want to refresh images; otherwise `run` reuses existing images.
+- Configure port mappings in the compose file.
 
 ```bash
 yeet run <svc> ./compose.yml
@@ -28,6 +29,7 @@ yeet run <svc> ./compose.yml
 - If the payload looks like an OCI image ref (e.g. `nginx:latest`, `ghcr.io/org/app:1.2.3`), yeet generates a compose file and catch pulls the image on the host.
 - For local images, use `yeet docker push <svc> <image>:<tag> --run`.
 - For Dockerfiles, use `yeet run <svc> ./Dockerfile` (builds for the host arch and pushes).
+- Use `-p`/`--publish` with `yeet run` to expose ports (e.g. `-p 8000:8000`).
 
 ## TypeScript
 

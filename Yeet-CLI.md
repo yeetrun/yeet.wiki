@@ -73,7 +73,7 @@ yeet run <svc> ghcr.io/org/app:latest
 yeet run -p 8000:8000 <svc> ./server.py
 ```
 
-`-p`/`--publish` publishes host ports for python/TypeScript/Dockerfile payloads (e.g. `-p 8000:8000`). It is not supported for docker compose payloads.
+`-p`/`--publish` publishes host ports for python/TypeScript/Dockerfile payloads and registry image refs (e.g. `-p 8000:8000`). For docker compose payloads, define ports in the compose file.
 
 When stdout is a terminal, `run` uses the full TTY progress UI (spinners, live updates). Pipe output for plain text.
 Use `--progress=plain` (or `--progress=quiet`) for POSIX-friendly scripted output.
