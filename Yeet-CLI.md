@@ -40,6 +40,13 @@ If omitted, `init` uses the current `CATCH_HOST` value.
 
 Note: the `root@<host>` here is the **machine host** you can reach over SSH. It is not the catch/tsnet host you target for `yeet run` or `yeet status`.
 
+Run `init` from the yeet source repo (it builds `./cmd/catch`). If you are in a different repo, clone `github.com/shayne/yeet` and run it from there.
+
+If you omit the SSH user, `init` will try to use the install user reported by catch (recorded during the last install). If unavailable, SSH defaults apply.
+If catch reports an install host, `init` will prefer that host for SSH.
+
+In interactive terminals, `init` will prompt to accept the SSH host key if needed. For non-interactive runs, pre-populate `~/.ssh/known_hosts`.
+
 When stdout is a terminal, `init` uses the full TTY progress UI (spinners, live updates). Pipe output for plain text.
 Use `--progress=plain` (or `--progress=quiet`) for POSIX-friendly scripted output.
 
