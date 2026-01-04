@@ -20,6 +20,10 @@ mise install
 mise run install-githooks
 ```
 
+The hook install uses `pre-commit` and sets up both the `pre-commit` and
+`prepare-commit-msg` hook types. It also clears any existing
+`core.hooksPath` so pre-commit can manage the hooks.
+
 ## Build
 
 ```bash
