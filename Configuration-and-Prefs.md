@@ -41,14 +41,12 @@ hosts = ["yeet-hetz", "host-b"]
 [[services]]
 name = "uptime-kuma"
 host = "yeet-hetz"
-type = "run"
 payload = "./uptime-kuma/compose.yml"
 args = ["--net=svc,ts", "--ts-tags", "tag:app"]
 
 [[services]]
 name = "api"
 host = "host-b"
-type = "run"
 payload = "./bin/api"
 args = ["--flagA", "valueA"]
 
@@ -64,7 +62,7 @@ args = ["-live"]
 Notes:
 
 - `payload` is stored relative to the `yeet.toml` directory when possible.
-- `type` is `run` or `cron` and matches the CLI command to use.
+- `type` is optional; omit it (or set `run`) for `yeet run`, and set `cron` for `yeet cron`.
 - `args` stores run flags followed by payload args, with the `--` separator removed. Yeet re-inserts `--` when needed to re-run the service (for cron this is just the binary args after `--`).
 - `schedule` is the 5-field cron expression for `type = "cron"`.
 - `hosts` is used for host-scoped commands like `yeet status` with no args.
