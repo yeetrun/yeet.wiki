@@ -169,6 +169,19 @@ Notes:
 - Cron services (installed via `yeet cron`) show `TYPE` as `cron`.
 - For docker compose services in the no-`<svc>` view, containers are summarized into a single `CONTAINERS` column and the status shows running/stopped/partial counts.
 
+### `yeet info <svc> [--format=plain|json|json-pretty]`
+
+Show detailed service information collected from both the local `yeet.toml` and the remote catch host.
+
+```bash
+yeet info <svc>
+yeet info <svc>@<host>
+yeet info <svc> --format=json
+```
+
+Plain output is grouped by section (host, service, client config, server config, network, runtime, images).
+Use `--format=json` or `--format=json-pretty` for machine-readable output.
+
 ### `yeet start|stop|restart <svc>`
 
 Manage service lifecycle.

@@ -37,6 +37,7 @@ Examples:
 ```bash
 yeet status                  # system-wide view
 yeet status <svc>             # single service
+yeet info <svc>               # detailed service info
 yeet status <svc>@<host>       # specific host
 yeet --service=<svc> logs -f  # service override
 yeet run <svc> ./bin/<svc> -- --app-flag value
