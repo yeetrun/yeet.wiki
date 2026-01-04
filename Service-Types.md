@@ -32,12 +32,14 @@ yeet run <svc> ./compose.yml
 ## TypeScript
 
 - `.ts` files are run via a Deno container.
-- Installed as a systemd service (yes, via docker).
+- Installed as a docker compose service (via Deno).
+- Use `-p`/`--publish` with `yeet run` to expose ports (e.g. `-p 8000:8000`).
 
 ## Python
 
 - `.py` files are run via a `uv` container image.
-- Installed as a systemd service (via docker).
+- Installed as a docker compose service (via `uv`).
+- Use `-p`/`--publish` with `yeet run` to expose ports (e.g. `-p 8000:8000`).
 
 ## Zstd
 

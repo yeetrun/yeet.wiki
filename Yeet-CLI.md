@@ -56,7 +56,8 @@ Install or update a service based on the payload:
 
 - Binary or script -> systemd service
 - Docker Compose file -> docker compose service
-- TypeScript or Python file -> systemd service using a container runtime
+- TypeScript file -> docker compose service using a container runtime
+- Python file -> docker compose service using a container runtime
 - Docker image ref (`nginx:latest`, `ghcr.io/org/app:latest`) -> pulled on the catch host and installed
 - `Dockerfile` -> built locally for the remote platform, pushed to the internal registry, then installed
 
@@ -69,7 +70,10 @@ yeet run --pull <svc> ./compose.yml
 yeet run <svc> ./Dockerfile
 yeet run <svc> ./bin/<svc> -- --app-flag value
 yeet run <svc> ghcr.io/org/app:latest
+yeet run -p 8000:8000 <svc> ./server.py
 ```
+
+`-p`/`--publish` publishes host ports for python/TypeScript/Dockerfile payloads (e.g. `-p 8000:8000`). It is not supported for docker compose payloads.
 
 When stdout is a terminal, `run` uses the full TTY progress UI (spinners, live updates). Pipe output for plain text.
 Use `--progress=plain` (or `--progress=quiet`) for POSIX-friendly scripted output.
@@ -174,7 +178,7 @@ Notes:
 - Use `<svc>@<host>` to disambiguate services that exist on multiple hosts.
 - Table output always includes the `HOST` column, even for single-host queries.
 - Cron services (installed via `yeet cron`) show `TYPE` as `cron`.
-- Systemd services show `TYPE` as `binary`, `typescript`, or `python` when detected; otherwise `service`.
+- Services show `TYPE` as `binary`, `typescript`, or `python` when detected; otherwise `service` or `docker` based on the underlying service type.
 - For docker compose services in the no-`<svc>` view, containers are summarized into a single `CONTAINERS` column and the status shows running/stopped/partial counts.
 
 ### `yeet info <svc> [--format=plain|json|json-pretty]`
