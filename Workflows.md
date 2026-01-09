@@ -79,8 +79,9 @@ yeet env set <svc> LOG_LEVEL=     # unset
 ## Copy files into a service
 
 ```bash
-yeet copy <svc> ./app.env
-yeet copy <svc> ./config.yml config/config.yml
+yeet copy ./app.env <svc>:
+yeet copy ./config.yml <svc>:config/config.yml
+yeet copy -r ./configs/ <svc>:config/
 ```
 
 ## Run a cron job

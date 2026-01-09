@@ -145,16 +145,32 @@ Notes:
 
 Stage flags match `run` flags (see above).
 
-### `yeet copy <svc> <file> [dest]`
+### `yeet copy|cp [-r] <src> <dst>`
 
-Copy a local file into the service data dir (defaults to `data/<basename>`).
+Copy files between local paths and a service data dir, similar to `cp`.
+Exactly one side must be remote using `svc:` or `svc:path` (paths are relative to the service `data/` directory).
 
 Examples:
 
 ```bash
-yeet copy <svc> ./app.env
-yeet copy <svc> ./config.yml config/config.yml
+# Local -> remote (data dir root)
+yeet copy ./app.env svc:
+
+# Local -> remote (explicit destination file)
+yeet copy ./config.yml svc:config/config.yml
+
+# Local dir contents -> remote dir (recursive, rsync-style)
+yeet copy -r ./configs/ svc:config/
+
+# Remote -> local (recursive)
+yeet copy -r svc:config ./config
 ```
+
+Notes:
+
+- Use `-r` for directories.
+- A trailing slash on the source copies directory contents (rsync-style).
+- A trailing slash on the destination forces directory semantics.
 
 ### `yeet cron <svc> <file> "<expr>" [-- <args...>]`
 

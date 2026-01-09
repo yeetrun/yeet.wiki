@@ -27,7 +27,10 @@
 
 ## `copy` destination errors
 
-- Dest must be a relative path under the service data dir (defaults to `data/<basename>`).
+- One side must be a remote `svc:` or `svc:path`.
+- Remote paths are relative to the service data dir (`data/`).
+- Use `-r` when copying directories.
+- Use a trailing slash on the source to copy directory contents (rsync-style).
 - Absolute paths are rejected.
 
 ## Status output
