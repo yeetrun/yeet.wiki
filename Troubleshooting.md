@@ -29,7 +29,7 @@
 
 - One side must be a remote `svc:` or `svc:path`.
 - Remote paths are relative to the service data dir (`data/`).
-- Use `-r` when copying directories.
+- `yeet copy` defaults to rsync-like `-avz` behavior (archive/recursive, verbose, compress).
 - Use a trailing slash on the source to copy directory contents (rsync-style).
 - Absolute paths are rejected.
 

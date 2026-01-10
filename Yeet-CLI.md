@@ -145,10 +145,11 @@ Notes:
 
 Stage flags match `run` flags (see above).
 
-### `yeet copy|cp [-r] <src> <dst>`
+### `yeet copy|cp [-avz] <src> <dst>`
 
-Copy files between local paths and a service data dir, similar to `cp`.
+Copy files between local paths and a service data dir (rsync-like).
 Exactly one side must be remote using `svc:` or `svc:path` (paths are relative to the service `data/` directory).
+By default, `yeet copy` behaves like `rsync -avz` (archive + verbose + compress).
 
 Examples:
 
@@ -159,18 +160,22 @@ yeet copy ./app.env svc:
 # Local -> remote (explicit destination file)
 yeet copy ./config.yml svc:config/config.yml
 
-# Local dir contents -> remote dir (recursive, rsync-style)
-yeet copy -r ./configs/ svc:config/
+# Local dir contents -> remote dir (rsync-style)
+yeet copy ./configs/ svc:config/
 
-# Remote -> local (recursive)
-yeet copy -r svc:config ./config
+# Remote -> local
+yeet copy svc:config ./config
 ```
 
 Notes:
 
-- Use `-r` for directories.
+- `-a` is archive mode (includes recursion and metadata preservation).
+- `-z` compresses the transfer stream.
+- Output mirrors rsync’s file list and summary format.
+- File ownership (uid/gid) is not preserved.
 - A trailing slash on the source copies directory contents (rsync-style).
 - A trailing slash on the destination forces directory semantics.
+- Transfers are staged and moved into place only after completion.
 
 ### `yeet cron <svc> <file> "<expr>" [-- <args...>]`
 
