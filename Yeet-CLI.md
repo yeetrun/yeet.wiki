@@ -50,22 +50,25 @@ In interactive terminals, `init` will prompt to accept the SSH host key if neede
 When stdout is a terminal, `init` uses the full TTY progress UI (spinners, live updates). Pipe output for plain text.
 Use `--progress=plain` (or `--progress=quiet`) for POSIX-friendly scripted output.
 
-### `yeet ssh [-- <ssh-args...>]`
+### `yeet ssh [<svc>] [-- <remote-cmd...>]`
 
-Open an SSH session to the **catch host** over the tailnet/tsnet address.
+Open an SSH session to the **catch host** over the tailnet/tsnet address. If you pass a service name, the session starts in that service's data directory (`<data-dir>/services/<svc>/data`).
 
 ```bash
 yeet ssh
-yeet ssh -- -i ~/.ssh/id_ed25519
+yeet ssh <svc>
 yeet ssh -- uname -a
+yeet ssh <svc> -- ls -la
 ```
 
 Notes:
 
 - `yeet ssh` targets the **catch host**, not the machine host you used for `yeet init`.
+- `yeet ssh <svc>` resolves the host from `<svc>@<host>`, `--host`, `CATCH_HOST`, or `yeet.toml` service entries, then drops into the service data dir.
 - Because it connects over Tailscale/tsnet, you can firewall port 22 on public/LAN interfaces and still reach the host via your tailnet.
 - If catch reports an install user, that user is used for SSH; otherwise your SSH defaults apply.
-- Use `--` to pass options or a remote command directly to `ssh`.
+- SSH options can be passed before the service name (e.g., `yeet ssh -i ~/.ssh/id_ed25519 <svc>`).
+- Use `--` to pass a remote command. If `<svc>` is provided, the command runs from the service directory.
 
 ### `yeet run <svc> <file-or-image> [-- <args...>]`
 
