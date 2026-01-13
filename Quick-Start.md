@@ -21,7 +21,19 @@ mise install
 
 ## 1) Install yeet locally
 
-From the repo root:
+Release install (recommended):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/shayne/yeet/main/install.sh | sh
+```
+
+Nightly build:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/shayne/yeet/main/install.sh | sh -s -- --nightly
+```
+
+From the repo root (dev):
 
 ```bash
 go build ./cmd/yeet
