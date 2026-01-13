@@ -44,7 +44,9 @@ go install ./cmd/yeet
 
 ## Install catch on a host
 
-`yeet init` builds a `catch` binary for the remote OS/arch, copies it to the host, and installs it as a service.
+`yeet init` installs `catch` on the remote host. When run from the repo it builds locally and uploads the binary; when run from a released yeet (or with `--from-github`) it downloads the latest stable release from GitHub before installing.
+
+Use `--nightly` to install the nightly build instead of the latest stable release.
 
 ```bash
 yeet init root@<host>

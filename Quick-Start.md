@@ -49,6 +49,8 @@ mise run init-host -- root@<host>
 
 If you use a non-root user, yeet will invoke sudo on the remote.
 
+By default, a repo checkout builds and uploads `catch`. To force GitHub releases instead (or when using a released yeet binary), add `--from-github`. Use `--nightly` to install the nightly build.
+
 Note: this `<host>` is the **machine host** you SSH into. After install, `yeet run <svc>@<host>` uses the **catch host** (Tailscale/tsnet hostname).
 
 ## 3) Sanity check
