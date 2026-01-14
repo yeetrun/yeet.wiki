@@ -33,13 +33,13 @@ mise install
 Release install (recommended):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/shayne/yeet/main/install.sh | sh
+curl -fsSL https://yeetrun.com/install.sh | sh
 ```
 
 Nightly build:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/shayne/yeet/main/install.sh | sh -s -- --nightly
+curl -fsSL https://yeetrun.com/install.sh | sh -s -- --nightly
 ```
 
 From the repo root (dev):
